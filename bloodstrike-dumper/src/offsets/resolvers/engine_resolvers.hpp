@@ -25,7 +25,8 @@ namespace dumper::offsets {
 		void resolve(ResolveContext& context) const override;
 
 	private:
-		const core::Pattern pattern_{ "48 83 79 68 00 74 ? 48 8B 05 ? ? ? ? 48 8B 48 58" };
+		// the base register of the [reg+68] test gets reallocated between builds, so its ModRM byte is wildcarded
+		const core::Pattern pattern_{ "48 83 ? 68 00 74 ? 48 8B 05 ? ? ? ? 48 8B 48 58" };
 	};
 
 	class ClientPlayerResolver final : public Resolver {
